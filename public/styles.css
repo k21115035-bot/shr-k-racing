@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: rgba(9, 15, 34, 0.88);
+  --border: rgba(120, 143, 255, 0.35);
+  --accent: #f59e0b;
+  --text: #eff6ff;
+  --muted: #94a3b8;
+  --good: #5eead4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(99, 102, 241, 0.25), transparent 30%),
+    linear-gradient(135deg, #020617, #0f172a 50%, #111827);
+  color: var(--text);
+}
+
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 320px minmax(540px, 1fr) 320px;
+  gap: 20px;
+  padding: 20px;
+}
+
+.hud-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3.8rem);
+}
+
+p,
+li {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.game-shell {
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.92));
+  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.45);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: min(78vh, 720px);
+}
+
+.sidebar,
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#leaderboard {
+  margin: 0;
+  padding-left: 20px;
+}
+
+#leaderboard li {
+  margin-bottom: 8px;
+}
+
+.item-card {
+  min-height: 64px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border-radius: 18px;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.08);
+  font-weight: 700;
+  color: var(--text);
+}
+
+@media (max-width: 1200px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  canvas {
+    height: auto;
+  }
+}

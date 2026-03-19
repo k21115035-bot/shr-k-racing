@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shrük Racing</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hud-panel intro">
+        <p class="eyebrow">Online Java Kart Chaos</p>
+        <h1>Shrük Racing</h1>
+        <p>
+          Ein browserbasiertes Fun-Racing-Spiel im Stil von Mario Kart: Java-Tassen als Items,
+          semikolongetriebene Boosts, NullPointer-Projektile und Gib-Fahrer mit Ragdoll-Crashs.
+        </p>
+        <ul>
+          <li>WASD oder Pfeiltasten zum Fahren</li>
+          <li>Leertaste für Coding-Items</li>
+          <li>Wenn du beitrittst, ersetzt du automatisch einen AI-Gegner</li>
+        </ul>
+        <p id="status">Verbinde mit dem Rennen …</p>
+      </section>
+
+      <section class="game-shell">
+        <canvas id="game" width="1280" height="720"></canvas>
+      </section>
+
+      <aside class="hud-panel sidebar">
+        <div>
+          <p class="eyebrow">Leaderboard</p>
+          <ol id="leaderboard"></ol>
+        </div>
+        <div>
+          <p class="eyebrow">Aktives Item</p>
+          <div id="item-card" class="item-card">Kein Item</div>
+        </div>
+        <div>
+          <p class="eyebrow">Features</p>
+          <ul>
+            <li>AI Waypoint-System</li>
+            <li>Spieler ersetzt AI beim Join</li>
+            <li>Ragdoll-Gib-Splitter bei Crashes</li>
+            <li>Java-/Coding-Items mit Projektilen</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/game.js"></script>
+  </body>
+</html>
